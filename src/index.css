@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 168 80% 36%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 92%;
+    --secondary-foreground: 220 25% 20%;
+
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 168 70% 94%;
+    --accent-foreground: 168 80% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 70% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --smoke: 220 8% 46%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 168 80% 36%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --surface-elevated: 0 0% 100%;
+    --surface-sunken: 220 20% 95%;
+    --technical-text: 168 80% 36%;
+    --preview-bg: 220 25% 12%;
+    --preview-media: 220 20% 25%;
+    --preview-print: 220 25% 8%;
+    --grid-line: 168 50% 40%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 220 10% 95%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 220 10% 95%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 220 10% 95%;
+
+    --primary: 168 80% 45%;
+    --primary-foreground: 220 25% 8%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 220 10% 85%;
+
+    --muted: 220 20% 15%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 168 50% 15%;
+    --accent-foreground: 168 80% 55%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 70% 50%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 60%;
+    --warning-foreground: 0 0% 100%;
+    --smoke: 220 10% 70%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 168 80% 45%;
+
+    --surface-elevated: 220 25% 14%;
+    --surface-sunken: 220 25% 6%;
+    --technical-text: 168 80% 55%;
+    --preview-bg: 220 25% 6%;
+    --preview-media: 220 20% 85%;
+    --preview-print: 220 25% 15%;
+    --grid-line: 168 50% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .technical-input {
+    @apply font-mono text-sm bg-surface-sunken border-2 border-border rounded-lg px-3 py-2 
+           focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200;
+  }
+
+  .result-display {
+    @apply font-mono text-4xl font-bold text-technical bg-surface-elevated 
+           border-2 border-primary/30 rounded-xl p-6 text-center shadow-lg;
+  }
+
+  .media-button {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200
+           border-2 border-transparent;
+  }
+
+  .media-button-active {
+    @apply bg-primary text-primary-foreground border-primary shadow-md;
+  }
+
+  .media-button-inactive {
+    @apply bg-secondary text-secondary-foreground hover:bg-accent hover:text-accent-foreground
+           border-border hover:border-primary/50;
+  }
+
+  .preview-container {
+    @apply bg-preview rounded-xl p-6 border border-border;
+  }
+
+  .dimension-label {
+    @apply text-xs font-mono text-technical uppercase tracking-wider;
+  }
+}
+
+@layer utilities {
+  .bg-surface-elevated {
+    background-color: hsl(var(--surface-elevated));
+  }
+
+  .bg-surface-sunken {
+    background-color: hsl(var(--surface-sunken));
+  }
+
+  .text-technical {
+    color: hsl(var(--technical-text));
+  }
+
+  .bg-preview {
+    background-color: hsl(var(--preview-bg));
+  }
+
+  .bg-preview-media {
+    background-color: hsl(var(--preview-media));
+  }
+
+  .bg-preview-print {
+    background-color: hsl(var(--preview-print));
+  }
+
+  .border-grid {
+    border-color: hsl(var(--grid-line));
+  }
+
+  .text-smoke {
+    color: hsl(var(--smoke));
+  }
+
+  .bg-smoke {
+    background-color: hsl(var(--smoke));
+  }
+
+  .border-smoke {
+    border-color: hsl(var(--smoke));
+  }
+}
+
