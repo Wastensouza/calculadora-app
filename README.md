@@ -18,7 +18,7 @@ O projeto Capacitor iOS está configurado para empacotar os arquivos locais. Par
 Requer Node.js 22 ou superior e npm.
 
 ```sh
-npm ci
+npm install
 npm run dev
 ```
 
@@ -45,4 +45,4 @@ O fluxo `.github/workflows/build-apps.yml` gera Windows, Android, simulador iOS 
 
 ## Origem
 
-Exportado do Lovable, projeto `8f372b9e-5193-4f01-88f4-ae5cac3104a2`, revisão `e24e0d86c4716d758a4828ef223b01ff2283fa08`. Esta cópia contém as adaptações para desktop e mobile. O arquivo binário opcional `bun.lockb` não foi incluído; `package-lock.json` permite instalar com `npm ci`.
+Exportado do Lovable, projeto `8f372b9e-5193-4f01-88f4-ae5cac3104a2`, revisão `e24e0d86c4716d758a4828ef223b01ff2283fa08`. Esta cópia contém as adaptações para desktop e mobile. O arquivo binário opcional `bun.lockb` não foi incluído. Execute `npm install` para atualizar o `package-lock.json` conforme as dependências desta versão.
