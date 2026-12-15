@@ -1,4 +1,4 @@
-import { Calculator, Layers } from 'lucide-react';
+import { FlaticonIcon } from './FlaticonIcon';
 
 export type CalculationMode = 'prints-per-media' | 'media-needed';
 
@@ -20,7 +20,7 @@ export const CalculationModeToggle = ({ mode, onChange }: CalculationModeToggleP
             : 'bg-transparent text-muted-foreground hover:text-foreground'
         }`}
       >
-        <Calculator className="w-4 h-4" />
+        <FlaticonIcon name="grid" className="w-5 h-5" />
         Impressos por mídia
       </button>
       <button
@@ -31,7 +31,7 @@ export const CalculationModeToggle = ({ mode, onChange }: CalculationModeToggleP
             : 'bg-transparent text-muted-foreground hover:text-foreground'
         }`}
       >
-        <Layers className="w-4 h-4" />
+        <FlaticonIcon name="layers" className="w-5 h-5" />
         Mídias necessárias
       </button>
     </div>

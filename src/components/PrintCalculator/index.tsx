@@ -18,7 +18,7 @@ import { ActionButtons } from './ActionButtons';
 import { CostInput } from './CostInput';
 import { CostDisplay } from './CostDisplay';
 import { HistoryDrawer, HistoryEntry } from './HistoryDrawer';
-import { Printer } from 'lucide-react';
+import { FlaticonIcon } from './FlaticonIcon';
 
 const DEFAULT_PRESETS: MediaPreset[] = [
   { id: 'a4', name: 'A4', width: 210, height: 297 },
@@ -380,7 +380,9 @@ export const PrintCalculator = () => {
             <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
               isMediaNeededMode ? 'bg-warning/15' : 'bg-primary/10'
             }`}>
-              <Printer className={`w-6 h-6 ${isMediaNeededMode ? 'text-warning' : 'text-primary'}`} />
+              <span className={isMediaNeededMode ? 'text-warning' : 'text-primary'}>
+                <FlaticonIcon name="printer" className="w-6 h-6" />
+              </span>
             </div>
             <h1 className="text-3xl font-bold text-foreground">
               Calculadora de Impressos
@@ -393,7 +395,7 @@ export const PrintCalculator = () => {
           </p>
 
           {/* History button */}
-          <div className="absolute right-0 top-0">
+          <div className="mt-4 md:mt-0 md:absolute md:right-0 md:top-0">
             <HistoryDrawer
               history={history}
               onRestore={handleRestoreHistory}
@@ -526,6 +528,9 @@ export const PrintCalculator = () => {
             </div>
           </div>
         </div>
+        <p className="mt-8 text-center text-xs text-muted-foreground">
+          Ícones: <a href="https://www.flaticon.com/uicons" target="_blank" rel="noopener noreferrer" className="underline">Uicons by Flaticon</a>
+        </p>
       </div>
 
       <CustomMediaModal

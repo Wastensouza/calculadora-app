@@ -1,5 +1,5 @@
 import { PrintShape } from './types';
-import { Square, Circle } from 'lucide-react';
+import { FlaticonIcon } from './FlaticonIcon';
 
 interface PrintShapeSelectorProps {
   shape: PrintShape;
@@ -26,7 +26,7 @@ export const PrintShapeSelector = ({ shape, onChange, isMediaNeededMode = false 
               : `border-border bg-surface-sunken text-muted-foreground ${inactiveHover}`
           }`}
         >
-          <Square className="w-5 h-5" />
+          <FlaticonIcon name="square" />
           <span className="text-sm font-medium">Quadrado</span>
         </button>
         <button
@@ -37,7 +37,7 @@ export const PrintShapeSelector = ({ shape, onChange, isMediaNeededMode = false 
               : `border-border bg-surface-sunken text-muted-foreground ${inactiveHover}`
           }`}
         >
-          <Circle className="w-5 h-5" />
+          <FlaticonIcon name="circle" />
           <span className="text-sm font-medium">Redondo</span>
         </button>
       </div>

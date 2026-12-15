@@ -1,5 +1,5 @@
 import { Orientation } from './types';
-import { RectangleHorizontal, RectangleVertical } from 'lucide-react';
+import { FlaticonIcon } from './FlaticonIcon';
 
 interface OrientationToggleProps {
   orientation: Orientation;
@@ -26,7 +26,7 @@ export const OrientationToggle = ({ orientation, onChange, isMediaNeededMode = f
             orientation === 'horizontal' ? activeClasses : inactiveClasses
           }`}
         >
-          <RectangleHorizontal className="w-4 h-4" />
+          <FlaticonIcon name="landscape" className="w-4 h-4" />
           Horizontal
         </button>
         <button
@@ -35,7 +35,7 @@ export const OrientationToggle = ({ orientation, onChange, isMediaNeededMode = f
             orientation === 'vertical' ? activeClasses : inactiveClasses
           }`}
         >
-          <RectangleVertical className="w-4 h-4" />
+          <FlaticonIcon name="portrait" className="w-4 h-4" />
           Vertical
         </button>
       </div>

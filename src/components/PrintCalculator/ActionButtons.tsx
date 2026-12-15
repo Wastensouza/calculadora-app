@@ -1,4 +1,4 @@
-import { Calculator, Eraser } from 'lucide-react';
+import { FlaticonIcon } from './FlaticonIcon';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 interface ActionButtonsProps {
@@ -22,7 +22,8 @@ export const ActionButtons = ({ onCalculate, onClear, isMediaNeededMode }: Actio
               aria-label="Calcular"
               className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-lg font-medium transition-all duration-200 shadow-md ${calcBg}`}
             >
-              <Calculator className="w-5 h-5" />
+              <FlaticonIcon name="calculator" />
+              <span>Calcular</span>
             </button>
           </TooltipTrigger>
           <TooltipContent>Calcular</TooltipContent>
@@ -35,7 +36,8 @@ export const ActionButtons = ({ onCalculate, onClear, isMediaNeededMode }: Actio
               aria-label="Limpar"
               className="flex items-center justify-center gap-2 py-3 px-5 rounded-lg font-medium transition-all duration-200 border-2 border-border bg-secondary text-secondary-foreground hover:bg-destructive/10 hover:text-destructive hover:border-destructive/50"
             >
-              <Eraser className="w-5 h-5" />
+              <FlaticonIcon name="eraser" />
+              <span>Limpar</span>
             </button>
           </TooltipTrigger>
           <TooltipContent>Limpar</TooltipContent>

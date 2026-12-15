@@ -1,6 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { CalculationResult, Orientation, PrintShape } from './types';
-import { Download } from 'lucide-react';
+import { FlaticonIcon } from './FlaticonIcon';
 
 interface ExportButtonProps {
   mediaName: string;
@@ -192,7 +192,7 @@ export const ExportButton = ({
       disabled={result.total === 0}
       className={`w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg text-primary-foreground font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed ${bg}`}
     >
-      <Download className="w-5 h-5" />
+      <FlaticonIcon name="download" />
       Exportar PDF
     </button>
   );

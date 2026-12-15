@@ -1,4 +1,5 @@
-import { History, Trash2, RotateCcw, X, Printer, Layers } from 'lucide-react';
+import { X } from 'lucide-react';
+import { FlaticonIcon } from './FlaticonIcon';
 import {
   Sheet,
   SheetContent,
@@ -50,9 +51,10 @@ export const HistoryDrawer = ({
         <button
           aria-label="Histórico"
           title="Histórico de cálculos"
-          className="relative w-10 h-10 rounded-lg border border-border bg-card hover:bg-secondary transition-colors flex items-center justify-center"
+          className="relative h-10 px-3 rounded-lg border border-border bg-card hover:bg-secondary transition-colors flex items-center justify-center gap-2 text-sm font-medium"
         >
-          <History className="w-5 h-5 text-foreground" />
+          <FlaticonIcon name="history" />
+          <span>Histórico</span>
           {history.length > 0 && (
             <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-mono font-bold flex items-center justify-center">
               {history.length}
@@ -63,7 +65,7 @@ export const HistoryDrawer = ({
       <SheetContent className="w-full sm:max-w-md overflow-y-auto">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
-            <History className="w-5 h-5" />
+            <FlaticonIcon name="history" />
             Histórico de Cálculos
           </SheetTitle>
         </SheetHeader>
@@ -81,14 +83,13 @@ export const HistoryDrawer = ({
                 onClick={onClearAll}
                 className="text-xs flex items-center gap-1 text-destructive hover:underline"
               >
-                <Trash2 className="w-3 h-3" /> Limpar tudo
+                <FlaticonIcon name="trash" className="w-3 h-3" /> Limpar tudo
               </button>
             </div>
 
             <div className="mt-3 space-y-3">
               {history.map((e) => {
                 const isMedia = e.mode === 'media-needed';
-                const Icon = isMedia ? Layers : Printer;
                 const accent = isMedia ? 'text-warning' : 'text-primary';
                 return (
                   <div
@@ -97,7 +98,7 @@ export const HistoryDrawer = ({
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
-                        <Icon className={`w-4 h-4 shrink-0 ${accent}`} />
+                        <span className={accent}><FlaticonIcon name={isMedia ? 'layers' : 'printer'} className="w-4 h-4" /></span>
                         <div className="min-w-0">
                           <div className="text-sm font-medium truncate">
                             {isMedia ? 'Mídias necessárias' : 'Impressos por mídia'}
@@ -144,7 +145,7 @@ export const HistoryDrawer = ({
                       onClick={() => onRestore(e)}
                       className="w-full mt-1 flex items-center justify-center gap-2 py-1.5 px-3 rounded-md border border-border bg-card hover:bg-secondary transition-colors text-xs"
                     >
-                      <RotateCcw className="w-3 h-3" /> Restaurar este cálculo
+                      <FlaticonIcon name="restore" className="w-3 h-3" /> Restaurar este cálculo
                     </button>
                   </div>
                 );
