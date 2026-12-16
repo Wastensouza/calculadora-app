@@ -47,7 +47,7 @@ npx cap sync ios
 npx cap open ios
 ```
 
-O fluxo `.github/workflows/build-apps.yml` gera Windows, Android, simulador iOS e publica a PWA a cada alteração em `main`. Os arquivos do aplicativo são incluídos nos pacotes Electron e Capacitor, sem carregar o site Lovable em tempo de execução.
+O fluxo `.github/workflows/build-apps.yml` gera Windows, Android e simulador iOS. O fluxo `.github/workflows/publish-web.yml` publica a PWA e o editor visual a cada alteração em `main`. Os arquivos do aplicativo são incluídos nos pacotes Electron e Capacitor, sem carregar o site Lovable em tempo de execução.
 
 ## Origem
 
