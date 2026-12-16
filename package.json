@@ -1,7 +1,7 @@
 {
   "name": "calculadora-de-impressos",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Calculadora de impressos para Windows, Android e iPhone",
   "main": "electron/main.cjs",
   "type": "module",

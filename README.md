@@ -8,6 +8,8 @@ Abra [o editor visual](https://wastensouza.github.io/calculadora-app/#/design) p
 
 As mudanças são salvas automaticamente no navegador usado para editar. Ao concluir, clique em **Salvar e baixar** e envie o arquivo `nova-interface-calculadora.json` nesta conversa. Esse arquivo descreve o layout para integrar às versões web, Windows e Android. O botão **Baixar desenho** também exporta uma cópia a qualquer momento.
 
+O ícone do aplicativo usa a arte azul e branca escolhida pelo proprietário, extraída do APK Android original. `scripts/build-icons.ps1` gera os tamanhos da PWA e o `.ico` do instalador Windows a partir de `public/icons/icon-source-android.png`.
+
 ## Plataformas
 
 | Plataforma | Entrega | Como instalar |
