@@ -1,0 +1,43 @@
+name: Publish installable release
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Build desktop and mobile run containing Windows and Android artifacts
+        required: true
+      tag:
+        description: Release tag, for example v1.0.1
+        required: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download build artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          mkdir -p release android-artifact
+          gh run download "$SOURCE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name calculadora-windows --dir release
+          gh run download "$SOURCE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name calculadora-android-apk --dir android-artifact
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          test -f android-artifact/app-debug.apk
+          mv android-artifact/app-debug.apk "release/Calculadora-de-Impressos-${RELEASE_TAG#v}-Android.apk"
+          printf '%s\n' \
+            'O ícone azul e branco da versão Android agora também identifica as versões Windows e web.' \
+            '' \
+            'Windows: escolha o instalador ou a versão portátil nos arquivos abaixo.' \
+            'Android: baixe o APK de teste, assinado com a chave de depuração.' \
+            'iPhone: abra https://wastensouza.github.io/calculadora-app/ no Safari e adicione à Tela de Início.' \
+            > release-notes.txt
+          gh release create "$RELEASE_TAG" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Calculadora de Impressos $RELEASE_TAG" --notes-file release-notes.txt
