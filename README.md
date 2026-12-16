@@ -2,6 +2,12 @@
 
 Aplicativo baseado no projeto original **Print Planner Pro** do Lovable. Calcula impressos por mídia ou mídias necessárias, com prévia, custos, histórico e exportação de PDF.
 
+## Editor visual gratuito
+
+Abra [o editor visual](https://wastensouza.github.io/calculadora-app/#/design) para criar uma nova proposta de interface sem Lovable e sem escrever código. Arraste os blocos no painel esquerdo, clique em um bloco para alterar textos e aparência no painel direito e use os botões de celular e desktop para conferir os dois formatos. O desenho inicial representa a calculadora atual, mas é um protótipo visual; os cálculos não rodam dentro do editor.
+
+As mudanças são salvas automaticamente no navegador usado para editar. Ao concluir, clique em **Salvar e baixar** e envie o arquivo `nova-interface-calculadora.json` nesta conversa. Esse arquivo descreve o layout para integrar às versões web, Windows e Android. O botão **Baixar desenho** também exporta uma cópia a qualquer momento.
+
 ## Plataformas
 
 | Plataforma | Entrega | Como instalar |
